@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estadística Descriptiva — Guía de Estudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161e;
+    --border: #2a2a3a;
+    --accent: #7c6dfa;
+    --accent2: #fa6d8f;
+    --accent3: #6dfabd;
+    --accent4: #fad06d;
+    --text: #e8e8f0;
+    --muted: #8888a0;
+    --highlight: #23233a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #12122a 50%, #0a0a0f 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,109,250,0.15) 0%, transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #7c6dfa, #fa6d8f, #6dfabd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .badge-row {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .badge {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  section {
+    margin-bottom: 70px;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  section:nth-child(1) { animation-delay: 0.1s; }
+  section:nth-child(2) { animation-delay: 0.2s; }
+  section:nth-child(3) { animation-delay: 0.3s; }
+  section:nth-child(4) { animation-delay: 0.4s; }
+  section:nth-child(5) { animation-delay: 0.5s; }
+  section:nth-child(6) { animation-delay: 0.6s; }
+  section:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .icon-purple { background: rgba(124,109,250,0.2); color: var(--accent); border: 1px solid rgba(124,109,250,0.3); }
+  .icon-pink   { background: rgba(250,109,143,0.2); color: var(--accent2); border: 1px solid rgba(250,109,143,0.3); }
+  .icon-green  { background: rgba(109,250,189,0.2); color: var(--accent3); border: 1px solid rgba(109,250,189,0.3); }
+  .icon-yellow { background: rgba(250,208,109,0.2); color: var(--accent4); border: 1px solid rgba(250,208,109,0.3); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(124,109,250,0.4); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media (max-width: 680px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  /* ── CONCEPT PILL ── */
+  .pill-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .pill {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .pill:hover, .pill.active {
+    background: rgba(124,109,250,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .concept-box {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: none;
+  }
+  .concept-box.show { display: block; animation: fadeUp 0.3s ease; }
+  .concept-box p { color: var(--muted); margin-top: 6px; }
+  .concept-box .example {
+    margin-top: 12px;
+    background: rgba(109,250,189,0.07);
+    border: 1px solid rgba(109,250,189,0.2);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .accordion-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--highlight); }
+  .accordion-header .arrow {
+    transition: transform 0.3s;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .accordion-header.open .arrow { transform: rotate(90deg); color: var(--accent); }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 20px;
+  }
+  .accordion-body.open {
+    max-height: 1000px;
+    padding: 0 20px 18px;
+  }
+  .accordion-body p, .accordion-body li { color: var(--muted); margin-bottom: 6px; }
+  .accordion-body ul { padding-left: 18px; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead th {
+    background: var(--highlight);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(124,109,250,0.04); }
+  td strong { color: var(--text); }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: rgba(124,109,250,0.06);
+    border: 1px solid rgba(124,109,250,0.3);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 12px 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .formula-box .formula-title {
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .formula-box .formula {
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+  .formula-box .note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 8px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── CALCULATOR ── */
+  .calc-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .calc-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--accent3);
+  }
+  .calc-input-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .calc-input-row label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .calc-input-row .field { flex: 1; min-width: 120px; }
+  input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 60px; }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: #6a5de0; transform: translateY(-1px); }
+  .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+  .btn-green { background: rgba(109,250,189,0.15); color: var(--accent3); border: 1px solid rgba(109,250,189,0.3); }
+  .btn-green:hover { background: rgba(109,250,189,0.25); }
+
+  .result-box {
+    background: rgba(109,250,189,0.05);
+    border: 1px solid rgba(109,250,189,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeUp 0.3s ease; }
+  .result-box .result-title { font-size: 0.75rem; color: var(--accent3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+
+  /* ── FREQ TABLE OUTPUT ── */
+  .freq-table-out { overflow-x: auto; margin-top: 12px; }
+  .freq-table-out table thead th { background: rgba(109,250,189,0.1); color: var(--accent3); }
+
+  /* ── TREE DIAGRAM ── */
+  .tree {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+  .tree-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .tree-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 10px;
+  }
+  .tree-node {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 600;
+    cursor: default;
+  }
+  .tree-node.root { background: rgba(124,109,250,0.15); border-color: var(--accent); color: var(--accent); }
+  .tree-node.level1 { background: rgba(250,109,143,0.12); border-color: var(--accent2); color: var(--accent2); }
+  .tree-node.level2 { background: rgba(109,250,189,0.1); border-color: var(--accent3); color: var(--accent3); }
+  .tree-lines { display: flex; flex-direction: column; justify-content: space-around; padding: 0 8px; }
+  .tree-line { height: 2px; width: 30px; background: var(--border); align-self: center; }
+  .tree-branch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    border-left: 2px solid var(--border);
+    padding-left: 8px;
+    gap: 10px;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quiz-question {
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-option:hover { border-color: var(--accent); }
+  .quiz-option.correct { background: rgba(109,250,189,0.15); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-option.wrong   { background: rgba(250,109,143,0.1);  border-color: var(--accent2); color: var(--accent2); }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; animation: fadeUp 0.3s ease; }
+  .quiz-feedback.ok { background: rgba(109,250,189,0.1); color: var(--accent3); border: 1px solid rgba(109,250,189,0.2); }
+  .quiz-feedback.fail { background: rgba(250,109,143,0.08); color: var(--accent2); border: 1px solid rgba(250,109,143,0.2); }
+
+  /* ── INFO CALLOUT ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout.tip   { background: rgba(124,109,250,0.1); border-left: 3px solid var(--accent);  color: #c5beff; }
+  .callout.warn  { background: rgba(250,208,109,0.1); border-left: 3px solid var(--accent4); color: #f5d98e; }
+  .callout.info  { background: rgba(109,250,189,0.08); border-left: 3px solid var(--accent3); color: #9dfad4; }
+
+  /* ── STEP PROCESS ── */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content h4 { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .step-content p { color: var(--muted); font-size: 0.85rem; }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap { background: var(--highlight); border-radius: 4px; height: 6px; margin-top: 4px; }
+  .progress-bar { height: 6px; border-radius: 4px; background: var(--accent); transition: width 0.5s; }
+
+  /* ── MISC ── */
+  em { color: var(--accent4); font-style: normal; font-weight: 500; }
+  code {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85em;
+    color: var(--accent3);
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--accent);
+    color: #fff;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 20px rgba(124,109,250,0.4);
+    transition: all 0.2s;
+    z-index: 200;
+  }
+  .scroll-top:hover { transform: translateY(-3px); background: #6a5de0; }
+
+  .tag {
+    display: inline-block;
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent4);
+    margin-left: 6px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:680px) { .two-col { grid-template-columns: 1fr; } }
+
+  .chart-mini {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 80px;
+    margin-top: 10px;
+  }
+  .bar-mini {
+    flex: 1;
+    background: rgba(124,109,250,0.4);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s ease;
+    position: relative;
+  }
+  .bar-mini:hover { background: var(--accent); }
+  .bar-mini span {
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; color: var(--muted); white-space: nowrap;
+  }
+  .bar-mini .val {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 0.68rem; color: var(--accent); white-space: nowrap; font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Estadística Descriptiva</h1>
+  <p>Guía completa interactiva · Teoría + Práctica · Todo lo que necesitas para aprobar</p>
+  <div class="badge-row">
+    <span class="badge">Unidad I · Conceptos Básicos</span>
+    <span class="badge">Unidad II · Organización de Datos</span>
+    <span class="badge">Calculadora Incluida</span>
+    <span class="badge">Quiz de Práctica</span>
+  </div>
+</header>
+
+<nav id="nav">
+  <a href="#u1-def" onclick="setActive(this)">Definiciones</a>
+  <a href="#u1-variables" onclick="setActive(this)">Variables</a>
+  <a href="#u1-escalas" onclick="setActive(this)">Escalas</a>
+  <a href="#u1-frecuencias" onclick="setActive(this)">Frecuencias</a>
+  <a href="#u1-muestreo" onclick="setActive(this)">Muestreo</a>
+  <a href="#u2-datos" onclick="setActive(this)">Datos Agrupados</a>
+  <a href="#u2-graficos" onclick="setActive(this)">Gráficos</a>
+  <a href="#calculadora" onclick="setActive(this)">🧮 Calculadora</a>
+  <a href="#quiz" onclick="setActive(this)">🎯 Quiz</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 1: DEFINICIONES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u1-def">
+  <div class="section-title">
+    <div class="icon icon-purple">📖</div>
+    Unidad I — Conceptos Fundamentales
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <span><strong>Estadística</strong> = colectar + organizar + presentar + analizar + interpretar datos numéricos para dar explicaciones y predicciones. Origen: término alemán <em>statistik</em> (Gottfried Achenwall, 1719–1772).</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📊 Estadística Descriptiva</div>
+      <p style="color:var(--muted)">Métodos para <em>describir</em> los datos ya recogidos. Usa indicadores, gráficos y tablas. NO hace predicciones más allá de los datos disponibles.</p>
+      <div style="margin-top:10px; font-size:0.82rem; color:var(--muted)">→ Histogramas · Tablas de frecuencia · Media · Moda · Mediana</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔮 Estadística Inferencial</div>
+      <p style="color:var(--muted)">Métodos para hacer <em>predicciones y generalizaciones</em> a partir de una muestra hacia la población. Considera el grado de incertidumbre.</p>
+      <div style="margin-top:10px; font-size:0.82rem; color:var(--muted)">→ Estimación · Prueba de hipótesis · Intervalos de confianza</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif; font-size:1rem; margin: 24px 0 12px; color:var(--text)">Conceptos clave — haz clic para expandir:</h3>
+  <div class="pill-grid" id="conceptPills">
+    <button class="pill" onclick="showConcept('dato')">Dato</button>
+    <button class="pill" onclick="showConcept('variable')">Variable</button>
+    <button class="pill" onclick="showConcept('poblacion')">Población</button>
+    <button class="pill" onclick="showConcept('muestra')">Muestra</button>
+    <button class="pill" onclick="showConcept('parametro')">Parámetro</button>
+    <button class="pill" onclick="showConcept('estadistico')">Estadístico/Estimador</button>
+    <button class="pill" onclick="showConcept('observacion')">Observación</button>
+    <button class="pill" onclick="showConcept('fuente')">Fuente de datos</button>
+  </div>
+  <div class="concept-box" id="concept-dato">
+    <strong>Dato</strong>
+    <p>Valores que representan de forma numérica o cualitativa una característica de un elemento. Pueden ser cifras, letras, símbolos o cadenas de texto.</p>
+    <div class="example">Ej: edad = 25, género = "M", salario = 1500 USD</div>
+  </div>
+  <div class="concept-box" id="concept-variable">
+    <strong>Variable (X, Y, Z...)</strong>
+    <p>Característica o fenómeno observado que puede tomar valores diferentes. Se denota con mayúsculas (X), los valores individuales con minúsculas y subíndice (x₁, x₂…).</p>
+    <div class="example">Ej: X = edad de los trabajadores → x₁=25, x₂=30, x₃=28...</div>
+  </div>
+  <div class="concept-box" id="concept-poblacion">
+    <strong>Población (N)</strong>
+    <p>Conjunto completo de individuos, objetos o medidas con una característica común. Es la TOTALIDAD de los elementos a considerar.</p>
+    <div class="example">Ej: Todos los empleados de una empresa (N = 500 personas)</div>
+  </div>
+  <div class="concept-box" id="concept-muestra">
+    <strong>Muestra (n)</strong>
+    <p>Subconjunto <em>representativo</em> de la población seleccionado para su análisis. Se usa cuando el estudio completo de la población es imposible o muy costoso.</p>
+    <div class="example">Ej: 50 empleados seleccionados aleatoriamente (n = 50)</div>
+  </div>
+  <div class="concept-box" id="concept-parametro">
+    <strong>Parámetro</strong>
+    <p>Valor calculado a partir de los datos de una <em>población</em>. Es un valor fijo (aunque generalmente desconocido).</p>
+    <div class="example">Ej: Media de la población μ = 35.2 años (si conociéramos todos los datos)</div>
+  </div>
+  <div class="concept-box" id="concept-estadistico">
+    <strong>Estadístico / Estimador</strong>
+    <p>Valor calculado a partir de los datos de una <em>muestra</em>. Se usa para estimar el parámetro de la población.</p>
+    <div class="example">Ej: Media muestral X̄ = 34.8 años (calculada con los 50 empleados)</div>
+  </div>
+  <div class="concept-box" id="concept-observacion">
+    <strong>Observación</strong>
+    <p>Conjunto de medidas de una variable determinada. Es cada uno de los valores registrados.</p>
+    <div class="example">Ej: El registro de la edad de cada empleado encuestado</div>
+  </div>
+  <div class="concept-box" id="concept-fuente">
+    <strong>Fuente de Datos</strong>
+    <p>Cualquier lugar o sistema donde se originan o almacenan los datos. Pueden ser primarias (recogidas directamente) o secundarias (ya existentes).</p>
+    <div class="example">Ej: Encuestas, bases de datos, publicaciones, experimentos, entrevistas</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 2: VARIABLES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u1-variables">
+  <div class="section-title">
+    <div class="icon icon-pink">🔀</div>
+    Tipos de Variables
+  </div>
+
+  <!-- Árbol visual -->
+  <div class="tree" style="margin-bottom:20px;">
+    <div style="display:flex; align-items:stretch; gap:0;">
+      <!-- ROOT -->
+      <div style="display:flex; align-items:center; flex-shrink:0;">
+        <div class="tree-node root">VARIABLE</div>
+      </div>
+      <!-- connector -->
+      <div style="display:flex; flex-direction:column; justify-content:space-around; padding:0 10px;">
+        <div style="height:2px; width:24px; background:var(--border);"></div>
+        <div style="height:2px; width:24px; background:var(--border);"></div>
+      </div>
+      <!-- LEVEL 1 -->
+      <div style="display:flex; flex-direction:column; justify-content:space-around; gap:60px;">
+        <div class="tree-node level1">Cuantitativa</div>
+        <div class="tree-node level1">Cualitativa</div>
+      </div>
+      <!-- connector -->
+      <div style="display:flex; flex-direction:column; justify-content:space-around; padding:0 10px;">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="height:2px;width:20px;background:var(--border);margin-top:10px;"></div>
+          <div style="height:2px;width:20px;background:var(--border);"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+          <div style="height:2px;width:20px;background:var(--border);"></div>
+          <div style="height:2px;width:20px;background:var(--border);"></div>
+        </div>
+      </div>
+      <!-- LEVEL 2 -->
+      <div style="display:flex; flex-direction:column; justify-content:space-around; gap:12px;">
+        <div class="tree-node level2">Continua</div>
+        <div class="tree-node level2">Discreta</div>
+        <div class="tree-node level2">Nominal</div>
+        <div class="tree-node level2">Ordinal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card" style="border-left:3px solid var(--accent2)">
+        <div class="card-title" style="color:var(--accent2)">🔢 Cuantitativas</div>
+        <p style="color:var(--muted);margin-bottom:12px">Se miden numéricamente. Permiten operaciones matemáticas.</p>
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAcc(this)">
+            Continua <span class="arrow">›</span>
+          </div>
+          <div class="accordion-body">
+            <p>Puede tomar <em>infinitos valores</em> dentro de un intervalo. Requiere instrumentos de medición.</p>
+            <div class="example" style="background:rgba(250,109,143,0.08);border-color:rgba(250,109,143,0.2);color:var(--accent2);font-family:'DM Mono',monospace;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:0.82rem;">
+              Peso, estatura, temperatura, tasa de interés (12.5%, 12.53%...)
+            </div>
+          </div>
+        </div>
+        <div class="accordion" style="margin-top:8px">
+          <div class="accordion-header" onclick="toggleAcc(this)">
+            Discreta <span class="arrow">›</span>
+          </div>
+          <div class="accordion-body">
+            <p>Solo toma valores <em>enteros</em>. No tiene fracciones con sentido.</p>
+            <div class="example" style="background:rgba(250,109,143,0.08);border-color:rgba(250,109,143,0.2);color:var(--accent2);font-family:'DM Mono',monospace;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:0.82rem;">
+              N° de empleados, productos en inventario, clientes por día (no puedes tener 3.5 empleados)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-left:3px solid var(--accent3)">
+        <div class="card-title" style="color:var(--accent3)">🏷️ Cualitativas</div>
+        <p style="color:var(--muted);margin-bottom:12px">Expresan cualidades. NO se miden con números (aunque se pueden codificar).</p>
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAcc(this)">
+            Nominal <span class="arrow">›</span>
+          </div>
+          <div class="accordion-body">
+            <p>Categorías <em>sin orden</em>. Solo nombran. Pueden ser dicotómicas (2 categorías) o policotómicas (3+).</p>
+            <div class="example" style="background:rgba(109,250,189,0.07);border-color:rgba(109,250,189,0.2);color:var(--accent3);font-family:'DM Mono',monospace;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:0.82rem;">
+              Género (M/F), color de ojos, departamento, ciudad
+            </div>
+          </div>
+        </div>
+        <div class="accordion" style="margin-top:8px">
+          <div class="accordion-header" onclick="toggleAcc(this)">
+            Ordinal <span class="arrow">›</span>
+          </div>
+          <div class="accordion-body">
+            <p>Categorías <em>con orden jerárquico</em>, pero los intervalos entre categorías no son iguales ni medibles.</p>
+            <div class="example" style="background:rgba(109,250,189,0.07);border-color:rgba(109,250,189,0.2);color:var(--accent3);font-family:'DM Mono',monospace;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:0.82rem;">
+              Rango militar, grado escolar, satisfacción (Bueno/Regular/Malo), nivel en organización
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:16px">
+    <span class="callout-icon">⚠️</span>
+    <span><strong>Truco del examen:</strong> Si puedes calcular una media que tenga sentido → cuantitativa. Si no tiene sentido (media de géneros = ?) → cualitativa. La diferencia entre continua y discreta: ¿puedes tener decimales con sentido real?</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 3: ESCALAS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u1-escalas">
+  <div class="section-title">
+    <div class="icon icon-green">📏</div>
+    Escalas de Medición
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <span>La escala determina qué <em>operaciones matemáticas</em> puedes hacer y qué estadísticos puedes calcular. De menor a mayor potencia: Nominal → Ordinal → Intervalo → Razón.</span>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Escala</th>
+          <th>Tipo de Variable</th>
+          <th>Propiedades</th>
+          <th>Cero</th>
+          <th>Operaciones</th>
+          <th>Ejemplos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nominal</strong></td>
+          <td>Cualitativa</td>
+          <td>Solo nombra / clasifica. No hay orden.</td>
+          <td>No aplica</td>
+          <td>Contar, % , moda</td>
+          <td>Género, color, profesión</td>
+        </tr>
+        <tr>
+          <td><strong>Ordinal</strong></td>
+          <td>Cualitativa</td>
+          <td>Orden jerárquico. Intervalos desiguales.</td>
+          <td>No aplica</td>
+          <td>Contar, %, moda, mediana, rangos</td>
+          <td>Rango militar, satisfacción, grado escolar</td>
+        </tr>
+        <tr>
+          <td><strong>Intervalo</strong></td>
+          <td>Cuantitativa</td>
+          <td>Orden + intervalos iguales. Cero arbitrario.</td>
+          <td>Arbitrario (no = ausencia)</td>
+          <td>+, −, media, desv. estándar</td>
+          <td>Temperatura °C, fecha en calendario</td>
+        </tr>
+        <tr>
+          <td><strong>Razón / Proporción</strong></td>
+          <td>Cuantitativa</td>
+          <td>Orden + intervalos iguales + cero absoluto.</td>
+          <td>Absoluto (= ausencia total)</td>
+          <td>+, −, ×, ÷, todos los estadísticos</td>
+          <td>Peso, altura, salario, n° empleados, producción</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn" style="margin-top:16px;">
+    <span class="callout-icon">🎯</span>
+    <span><strong>Clave para el examen:</strong> La diferencia entre Intervalo y Razón es el <em>cero</em>. 0°C NO significa "no hay temperatura". 0 empleados SÍ significa "no hay empleados". Si el cero es real/absoluto → Razón. Si el cero es convencional → Intervalo.</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 4: FRECUENCIAS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u1-frecuencias">
+  <div class="section-title">
+    <div class="icon icon-yellow">📈</div>
+    Frecuencias — Tipos y Fórmulas
+  </div>
+
+  <div class="grid2">
+    <div class="formula-box">
+      <div class="formula-title">Frecuencia Absoluta</div>
+      <div class="formula">fᵢ = n° veces que aparece xᵢ</div>
+      <div class="note">Suma total: Σfᵢ = N (o n si es muestra)</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Frecuencia Absoluta Acumulada</div>
+      <div class="formula">Fᵢ = Σ fⱼ (de j=1 hasta i)</div>
+      <div class="note">Último valor: Fₖ = N</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Frecuencia Relativa</div>
+      <div class="formula">hᵢ = fᵢ / N</div>
+      <div class="note">Siempre entre 0 y 1. Suma total: Σhᵢ = 1</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Frecuencia Relativa Acumulada</div>
+      <div class="formula">Hᵢ = Σ hⱼ (de j=1 hasta i)</div>
+      <div class="note">Último valor: Hₖ = 1 (o 100%)</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif; margin: 24px 0 14px; font-size:1rem;">Ejemplo resuelto — Datos no agrupados:</h3>
+  <p style="color:var(--muted); margin-bottom:16px;">Se encuestaron 10 empleados sobre el número de capacitaciones que recibieron en el año: <code>2, 0, 2, 1, 3, 2, 4, 0, 3, 2</code></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>xᵢ (Dato)</th>
+          <th>fᵢ (Abs.)</th>
+          <th>Fᵢ (Abs. Acum.)</th>
+          <th>hᵢ (Rel.)</th>
+          <th>Hᵢ (Rel. Acum.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0</strong></td><td>2</td><td>2</td><td>0.20 (20%)</td><td>0.20</td></tr>
+        <tr><td><strong>1</strong></td><td>1</td><td>3</td><td>0.10 (10%)</td><td>0.30</td></tr>
+        <tr><td><strong>2</strong></td><td>4</td><td>7</td><td>0.40 (40%)</td><td>0.70</td></tr>
+        <tr><td><strong>3</strong></td><td>2</td><td>9</td><td>0.20 (20%)</td><td>0.90</td></tr>
+        <tr><td><strong>4</strong></td><td>1</td><td>10</td><td>0.10 (10%)</td><td>1.00</td></tr>
+        <tr style="background:rgba(124,109,250,0.05)"><td><strong>Total</strong></td><td><strong>10</strong></td><td>—</td><td><strong>1.00</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mini histogram visualization -->
+  <div style="margin-top:20px; padding:16px; background:var(--card); border:1px solid var(--border); border-radius:12px;">
+    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px; font-family:'DM Mono',monospace;">HISTOGRAMA DE fᵢ</div>
+    <div style="display:flex; align-items:flex-end; gap:8px; height:100px; padding-bottom:24px; margin-top:10px;">
+      <div style="flex:1;background:rgba(124,109,250,0.5);border-radius:4px 4px 0 0;height:50%;position:relative;"><span style="position:absolute;bottom:-20px;width:100%;text-align:center;font-size:0.7rem;color:var(--muted)">x=0</span><span style="position:absolute;top:-18px;width:100%;text-align:center;font-size:0.7rem;color:var(--accent);font-family:'DM Mono',monospace">f=2</span></div>
+      <div style="flex:1;background:rgba(124,109,250,0.5);border-radius:4px 4px 0 0;height:25%;position:relative;"><span style="position:absolute;bottom:-20px;width:100%;text-align:center;font-size:0.7rem;color:var(--muted)">x=1</span><span style="position:absolute;top:-18px;width:100%;text-align:center;font-size:0.7rem;color:var(--accent);font-family:'DM Mono',monospace">f=1</span></div>
+      <div style="flex:1;background:rgba(124,109,250,0.8);border-radius:4px 4px 0 0;height:100%;position:relative;"><span style="position:absolute;bottom:-20px;width:100%;text-align:center;font-size:0.7rem;color:var(--muted)">x=2</span><span style="position:absolute;top:-18px;width:100%;text-align:center;font-size:0.7rem;color:var(--accent);font-family:'DM Mono',monospace">f=4</span></div>
+      <div style="flex:1;background:rgba(124,109,250,0.5);border-radius:4px 4px 0 0;height:50%;position:relative;"><span style="position:absolute;bottom:-20px;width:100%;text-align:center;font-size:0.7rem;color:var(--muted)">x=3</span><span style="position:absolute;top:-18px;width:100%;text-align:center;font-size:0.7rem;color:var(--accent);font-family:'DM Mono',monospace">f=2</span></div>
+      <div style="flex:1;background:rgba(124,109,250,0.5);border-radius:4px 4px 0 0;height:25%;position:relative;"><span style="position:absolute;bottom:-20px;width:100%;text-align:center;font-size:0.7rem;color:var(--muted)">x=4</span><span style="position:absolute;top:-18px;width:100%;text-align:center;font-size:0.7rem;color:var(--accent);font-family:'DM Mono',monospace">f=1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 5: MUESTREO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u1-muestreo">
+  <div class="section-title">
+    <div class="icon icon-purple">🎲</div>
+    Muestreo — Tipos y Métodos
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">📌</span>
+    <span>El <strong>tamaño de la muestra (n)</strong> depende de: el tamaño de la población (N), el error de muestreo tolerado y el nivel de confianza deseado.</span>
+  </div>
+
+  <div class="grid2" style="margin-top:20px;">
+    <div>
+      <div class="card" style="border-left:3px solid var(--accent4); margin-bottom:12px;">
+        <div class="card-title" style="color:var(--accent4)">Muestreo Determinístico (No Probabilístico)</div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px">Se selecciona bajo un criterio. <em>No todos los elementos tienen la misma probabilidad.</em></p>
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">De Juicio <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Un experto selecciona los elementos que considera más representativos.</p></div>
+        </div>
+        <div class="accordion" style="margin-top:6px">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">De Cuota <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Divide la población en estratos, calcula el peso proporcional y fija cuotas por estrato. Similar al estratificado pero sin aleatoriedad.</p></div>
+        </div>
+        <div class="accordion" style="margin-top:6px">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">De Bola de Nieve <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Los primeros encuestados refieren a los siguientes. Útil para poblaciones de difícil acceso.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-left:3px solid var(--accent); margin-bottom:12px;">
+        <div class="card-title">Muestreo Probabilístico</div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px">Cada elemento tiene una <em>probabilidad conocida</em> de ser seleccionado.</p>
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">Aleatorio Simple <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Cada elemento tiene <em>igual probabilidad</em>. Se usan tablas de números aleatorios o funciones como <code>ALEATORIO.ENTRE</code> en Excel.</p></div>
+        </div>
+        <div class="accordion" style="margin-top:6px">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">Estratificado <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Se divide en grupos (estratos) con características comunes. Dentro de cada estrato se hace aleatorio simple. Mayor precisión.</p></div>
+        </div>
+        <div class="accordion" style="margin-top:6px">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">Sistemático <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>Se selecciona cada n-ésimo elemento. Ej: cada 5° persona de la lista (5, 10, 15, 20...).</p></div>
+        </div>
+        <div class="accordion" style="margin-top:6px">
+          <div class="accordion-header" onclick="toggleAcc(this)" style="font-size:0.85rem;">Por Conglomerado <span class="arrow">›</span></div>
+          <div class="accordion-body"><p>La población se divide en grupos naturales (escuelas, barrios). Se seleccionan algunos conglomerados completos al azar. Son heterogéneos internamente.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4px;">
+    <div class="card-title">🎲 Números Aleatorios en Excel</div>
+    <div class="two-col">
+      <div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px">Para muestreo aleatorio simple asigna números a los elementos y usa:</p>
+        <div class="formula-box">
+          <div class="formula-title">Número entre 0 y 1</div>
+          <div class="formula">=ALEATORIO()</div>
+        </div>
+        <div class="formula-box" style="margin-top:8px;">
+          <div class="formula-title">Número entero entre A y B</div>
+          <div class="formula">=ALEATORIO.ENTRE(límite_inf, límite_sup)</div>
+          <div class="note">Ej: =ALEATORIO.ENTRE(1, 100) para seleccionar entre personas 1 a 100</div>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px">Procedimiento con tabla de números aleatorios:</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content"><h4>Numera la población</h4><p>Asigna un número a cada elemento.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content"><h4>Selecciona punto de inicio</h4><p>Elige una posición aleatoria en la tabla.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content"><h4>Lee en secuencia</h4><p>Izquierda a derecha, arriba a abajo, hasta completar n.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 6: DATOS AGRUPADOS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u2-datos">
+  <div class="section-title">
+    <div class="icon icon-green">📋</div>
+    Unidad II — Distribuciones de Frecuencia
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <span>Se usan <strong>datos agrupados</strong> cuando hay muchos datos diferentes y conviene agruparlos en intervalos (clases) para simplificar el análisis.</span>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin:20px 0 16px;">Conceptos clave:</h3>
+  <div class="grid2" style="margin-bottom:20px;">
+    <div class="formula-box">
+      <div class="formula-title">Rango (R)</div>
+      <div class="formula">R = X_max − X_min</div>
+      <div class="note">Diferencia entre el mayor y menor valor del conjunto.</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">N° de Clases — Regla de Sturges</div>
+      <div class="formula">k = 1 + 3.322 × log₁₀(N)</div>
+      <div class="note">Donde N = cantidad de datos. Redondear al entero más cercano.</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Amplitud / Intervalo de Clase</div>
+      <div class="formula">ic = R / k</div>
+      <div class="note">Redondear hacia arriba para que cubra todos los datos.</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Marca de Clase (Xᵢ)</div>
+      <div class="formula">Xᵢ = (Lᵢ + Ls) / 2</div>
+      <div class="note">Punto medio del intervalo. Representa a todos los datos de esa clase.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin:20px 0 14px;">Pasos para construir una distribución de frecuencias:</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Ordenar los datos de menor a mayor</h4><p>Facilita encontrar el mínimo, máximo y contar frecuencias.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Calcular el Rango: R = X_max − X_min</h4><p></p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Determinar k (Sturges): k = 1 + 3.322 × log(N)</h4><p>Redondear. Generalmente entre 5 y 15 clases.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Calcular ic = R / k</h4><p>Redondear hacia arriba para no dejar datos fuera.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Definir los intervalos [Lᵢ, Ls)</h4><p>El primer límite inferior = X_min. Cada clase: Ls = Lᵢ + ic.</p></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><h4>Contar frecuencias por clase (fᵢ)</h4><p>Asignar cada dato al intervalo que le corresponde.</p></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><h4>Calcular Xᵢ, Fᵢ, hᵢ y Hᵢ</h4><p>Completar la tabla de distribución de frecuencias.</p></div></div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin:28px 0 14px;">📚 Ejemplo completo resuelto — Edades de 22 trabajadores:</h3>
+  <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Datos: 25, 43, 35, 48, 40, 30, 36, 25, 41, 32, 50, 37, 28, 39, 35, 20, 36, 33, 44, 30, 45, 22</p>
+
+  <div class="card" style="background:rgba(124,109,250,0.04); border-color:rgba(124,109,250,0.2); margin-bottom:16px;">
+    <div class="card-title">Desarrollo paso a paso:</div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.85rem; color:var(--muted); line-height:2;">
+      <div><span style="color:var(--accent)">N =</span> 22 datos</div>
+      <div><span style="color:var(--accent)">Ordenados:</span> 20 22 25 25 28 30 30 32 33 35 35 36 36 37 39 40 41 43 44 45 48 50</div>
+      <div><span style="color:var(--accent)">X_max =</span> 50 &nbsp;&nbsp; <span style="color:var(--accent)">X_min =</span> 20</div>
+      <div><span style="color:var(--accent)">R =</span> 50 − 20 = <strong style="color:var(--text)">30</strong></div>
+      <div><span style="color:var(--accent)">k =</span> 1 + 3.322 × log(22) = 1 + 3.322 × 1.342 = 1 + 4.460 ≈ <strong style="color:var(--text)">5.46 → usar 6 clases</strong></div>
+      <div><span style="color:var(--accent)">ic =</span> 30 / 5.46 = 5.49 → <strong style="color:var(--text)">usar ic = 5</strong></div>
+      <div><span style="color:var(--accent)">Verificar:</span> 6 clases × 5 = 30 ≥ R=30 ✓</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Clase</th><th>Lᵢ</th><th>Ls</th><th>Xᵢ</th><th>fᵢ</th><th>Fᵢ</th><th>hᵢ</th><th>Hᵢ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>20</td><td>24.9</td><td>22.5</td><td>2</td><td>2</td><td>0.091</td><td>0.091</td></tr>
+        <tr><td><strong>2</strong></td><td>25</td><td>29.9</td><td>27.5</td><td>3</td><td>5</td><td>0.136</td><td>0.227</td></tr>
+        <tr><td><strong>3</strong></td><td>30</td><td>34.9</td><td>32.5</td><td>4</td><td>9</td><td>0.182</td><td>0.409</td></tr>
+        <tr><td><strong>4</strong></td><td>35</td><td>39.9</td><td>37.5</td><td>6</td><td>15</td><td>0.273</td><td>0.682</td></tr>
+        <tr><td><strong>5</strong></td><td>40</td><td>44.9</td><td>42.5</td><td>4</td><td>19</td><td>0.182</td><td>0.864</td></tr>
+        <tr><td><strong>6</strong></td><td>45</td><td>50.0</td><td>47.5</td><td>3</td><td>22</td><td>0.136</td><td>1.000</td></tr>
+        <tr style="background:rgba(124,109,250,0.06)"><td colspan="4"><strong>Total</strong></td><td><strong>22</strong></td><td>—</td><td><strong>1.000</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip" style="margin-top:16px;">
+    <span class="callout-icon">📊</span>
+    <span><strong>Histograma vs Gráfico de Barras:</strong> En el histograma las barras son <em>ADYACENTES</em> (sin espacios) porque los datos son continuos agrupados. En el gráfico de barras hay espacios entre barras porque las categorías son distintas (variables cualitativas o discretas).</span>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin:24px 0 12px;">Tipos de gráficos para datos agrupados:</h3>
+  <div class="grid3">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:1.5rem;margin-bottom:8px;">📊</div>
+      <div class="card-title">Histograma</div>
+      <p style="color:var(--muted);font-size:0.82rem">Barras adyacentes. Eje X = marcas de clase. Eje Y = frecuencia. Área proporcional a fᵢ.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:1.5rem;margin-bottom:8px;">📉</div>
+      <div class="card-title">Polígono de Frecuencias</div>
+      <p style="color:var(--muted);font-size:0.82rem">Une los puntos medios superiores de cada barra del histograma con líneas.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:1.5rem;margin-bottom:8px;">📈</div>
+      <div class="card-title">Ojiva (Pol. Acumulada)</div>
+      <p style="color:var(--muted);font-size:0.82rem">Muestra Fᵢ (o Hᵢ) trazadas sobre el límite superior de cada clase. Siempre creciente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 7: GRÁFICOS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="u2-graficos">
+  <div class="section-title">
+    <div class="icon icon-yellow">🎨</div>
+    Tipos de Gráficos Estadísticos
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Gráfico</th><th>Cuándo usarlo</th><th>Característica clave</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Barras Simple</strong></td><td>Una variable, comparar categorías</td><td>Barras del mismo ancho, separadas, altura = frecuencia</td></tr>
+        <tr><td><strong>Barras Múltiple / Agrupada</strong></td><td>Comparar varias series entre categorías</td><td>Barras agrupadas por categoría, color diferente por serie</td></tr>
+        <tr><td><strong>Barras Apilada</strong></td><td>Ver composición dentro de cada categoría</td><td>Barras divididas en segmentos, suma total = total categoría</td></tr>
+        <tr><td><strong>Barras Bi-direccional</strong></td><td>Dos series opuestas (ej. pirámide poblacional)</td><td>Horizontal, barras crecen en sentidos opuestos</td></tr>
+        <tr><td><strong>Circular / Pastel</strong></td><td>Mostrar proporciones de un todo</td><td>Círculo dividido en sectores. Cada sector = hᵢ × 360°</td></tr>
+        <tr><td><strong>Pareto</strong></td><td>Identificar causas principales (regla 80/20)</td><td>Barras descendentes + línea de % acumulado</td></tr>
+        <tr><td><strong>Pirámide Clásica</strong></td><td>Jerarquías, estructuras</td><td>Base más grande (lo más general) → cima más pequeña</td></tr>
+        <tr><td><strong>Pirámide Invertida</strong></td><td>Estructura invertida (cliente arriba)</td><td>Base en la parte superior</td></tr>
+        <tr><td><strong>Pictograma</strong></td><td>Impacto visual, comunicación general</td><td>Dibujos representativos. Tipos: barras, dibujos, áreas</td></tr>
+        <tr><td><strong>Cartograma</strong></td><td>Datos con distribución geográfica</td><td>Mapa con colores/tonalidades para representar magnitudes</td></tr>
+        <tr><td><strong>Diagrama Polar</strong></td><td>Múltiples variables en escala radial</td><td>Útil para comparar perfiles de objetos/competidores</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn" style="margin-top:16px;">
+    <span class="callout-icon">🎯</span>
+    <span><strong>Principio de Pareto (80/20):</strong> Vilfredo Pareto (1848-1923) → "pocos vitales, muchos triviales". Generalmente el <em>20% de las causas</em> originan el <em>80% de los efectos</em>. El gráfico de Pareto muestra barras en orden descendente + ojiva de frecuencia relativa acumulada.</span>
+  </div>
+
+  <!-- Sector angle calc -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title">Cálculo de ángulos para gráfico circular</div>
+    <div class="formula-box">
+      <div class="formula-title">Ángulo del sector</div>
+      <div class="formula">α = hᵢ × 360°  &nbsp;&nbsp; ó &nbsp;&nbsp; α = (fᵢ / N) × 360°</div>
+      <div class="note">La suma de todos los ángulos debe ser 360°</div>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:10px;">Ej: Si satisfecho = 42%, su sector = 0.42 × 360° = <strong style="color:var(--accent3)">151.2°</strong></p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CALCULADORA INTERACTIVA -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="calculadora">
+  <div class="section-title">
+    <div class="icon icon-purple">🧮</div>
+    Calculadora — Distribución de Frecuencias
+  </div>
+
+  <div class="calc-section">
+    <h3>Tabla de Frecuencias — Datos NO Agrupados</h3>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Ingresa los datos separados por comas o espacios.</p>
+    <div class="calc-input-row">
+      <div class="field" style="flex:3">
+        <label>Datos (ej: 2, 0, 2, 1, 3, 2, 4, 0, 3, 2)</label>
+        <textarea id="input-noagrup" rows="2" placeholder="2, 0, 2, 1, 3, 2, 4, 0, 3, 2"></textarea>
+      </div>
+    </div>
+    <button class="btn" onclick="calcNoAgrup()">Calcular tabla de frecuencias</button>
+    <div class="result-box" id="result-noagrup">
+      <div class="result-title">Tabla de Distribución de Frecuencias</div>
+      <div id="result-noagrup-content"></div>
+    </div>
+  </div>
+
+  <div class="calc-section">
+    <h3>Tabla de Frecuencias — Datos AGRUPADOS (Sturges automático)</h3>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Ingresa los datos y la calculadora aplicará la Regla de Sturges automáticamente.</p>
+    <div class="calc-input-row">
+      <div class="field" style="flex:3">
+        <label>Datos (separados por coma o espacio)</label>
+        <textarea id="input-agrup" rows="3" placeholder="25, 43, 35, 48, 40, 30, 36, 25, 41, 32, 50, 37, 28, 39, 35, 20, 36, 33, 44, 30, 45, 22"></textarea>
+      </div>
+      <div class="field" style="flex:1; min-width:130px;">
+        <label>N° Clases (0 = auto-Sturges)</label>
+        <input type="number" id="input-k" value="0" min="0" max="20">
+      </div>
+    </div>
+    <button class="btn" onclick="calcAgrup()">Calcular tabla agrupada</button>
+    <div class="result-box" id="result-agrup">
+      <div class="result-title">Resultado</div>
+      <div id="result-agrup-content"></div>
+    </div>
+  </div>
+
+  <div class="calc-section">
+    <h3>Calculadora de Ángulo para Gráfico Circular</h3>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Ingresa las frecuencias de cada categoría y calcula los ángulos.</p>
+    <div class="calc-input-row">
+      <div class="field">
+        <label>Categorías (separadas por coma)</label>
+        <input type="text" id="input-cats" placeholder="Satisfecho, Insatisfecho, Indiferente">
+      </div>
+      <div class="field">
+        <label>Frecuencias absolutas</label>
+        <input type="text" id="input-freqs" placeholder="42, 35, 23">
+      </div>
+    </div>
+    <button class="btn" onclick="calcCircular()">Calcular ángulos</button>
+    <div class="result-box" id="result-circular">
+      <div class="result-title">Ángulos del Gráfico Circular</div>
+      <div id="result-circular-content"></div>
+    </div>
+  </div>
+
+  <div class="calc-section">
+    <h3>Generador de Muestra Aleatoria</h3>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Simula la selección de una muestra aleatoria simple de una población.</p>
+    <div class="calc-input-row">
+      <div class="field"><label>Tamaño de la Población (N)</label><input type="number" id="pop-n" value="100" min="1"></div>
+      <div class="field"><label>Tamaño de la Muestra (n)</label><input type="number" id="samp-n" value="10" min="1"></div>
+    </div>
+    <button class="btn" onclick="calcMuestra()">Generar muestra aleatoria</button>
+    <div class="result-box" id="result-muestra">
+      <div class="result-title">Elementos seleccionados</div>
+      <div id="result-muestra-content"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- QUIZ -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="quiz">
+  <div class="section-title">
+    <div class="icon icon-pink">🎯</div>
+    Quiz de Práctica — Pon a prueba tu conocimiento
+  </div>
+
+  <div id="quiz-score" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--muted)">Progreso del quiz</span>
+    <span id="score-display" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent)">0 / 10</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card">
+    <div class="quiz-question">1. ¿Cuál de las siguientes es una variable CUANTITATIVA CONTINUA?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q1','Es discreta: no puedes tener 3.5 hijos.')">Número de hijos de los empleados</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q1','¡Correcto! El peso puede tomar infinitos valores decimales dentro de un rango.')">Peso de los productos (en kg)</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q1','Cualitativa nominal: categorías sin orden ni medición numérica.')">Color favorito del personal</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q1','Cuantitativa discreta: son valores enteros, no puede haber 3.5 computadoras.')">Número de computadoras por departamento</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card">
+    <div class="quiz-question">2. Si la suma de todas las frecuencias relativas es 0.85, ¿qué error se cometió?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q2','No, la suma de fᵢ = N, no 1.')">Las frecuencias absolutas no suman N</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q2','¡Correcto! La suma de todas las hᵢ SIEMPRE debe ser 1. Si da 0.85, hay datos faltantes o error de cálculo.')">Hay un error: la suma de hᵢ siempre debe ser 1</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q2','No existe un error de escala aquí: el problema es que faltan datos o hay error aritmético.')">Está bien, la frecuencia relativa va de 0 a 0.85</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q2','El N no importa para validar la suma de hᵢ.')">El tamaño de muestra es incorrecto</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card">
+    <div class="quiz-question">3. Para un conjunto de 50 datos, aplicando Sturges, ¿cuántas clases corresponden? (log₁₀(50) ≈ 1.699)</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q3','Incorrecto. Verifica la fórmula: k = 1 + 3.322 × log(N)')">5 clases</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q3','¡Correcto! k = 1 + 3.322 × 1.699 = 1 + 5.646 = 6.646 ≈ 7 clases.')">7 clases</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q3','Cercano pero incorrecto. El cálculo da 6.64, se redondea a 7.')">6 clases</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q3','Demasiadas clases para 50 datos.')">10 clases</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card">
+    <div class="quiz-question">4. La escala de medición "nivel de satisfacción (Malo/Regular/Bueno/Excelente)" es:</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q4','La escala nominal no tiene orden jerárquico. Aquí hay un orden evidente.')">Nominal</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q4','¡Correcto! Hay orden jerárquico pero los intervalos entre categorías no son iguales ni medibles.')">Ordinal</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q4','La escala de intervalo tiene intervalos iguales medibles. Las categorías de satisfacción no.')">De Intervalo</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q4','La escala de razón tiene cero absoluto y operaciones aritméticas. No aplica aquí.')">De Razón</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card">
+    <div class="quiz-question">5. En el muestreo ESTRATIFICADO, ¿cuál es la diferencia principal con el muestreo por CONGLOMERADO?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q5','Ambos tipos pueden usar aleatoriedad.')">El estratificado no usa aleatoriedad</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q5','¡Correcto! En estratificado se toma muestra de CADA estrato. En conglomerado se seleccionan conglomerados completos al azar.')">En estratificado se muestrea dentro de cada grupo; en conglomerado se seleccionan grupos completos</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q5','En el estratificado los grupos son homogéneos internamente (comparten características).')">El estratificado agrupa elementos heterogéneos</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q5','El conglomerado sí puede ser probabilístico.')">El conglomerado es siempre determinístico</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-card">
+    <div class="quiz-question">6. Para datos con R=40 y k=8 clases, ¿cuál es la amplitud de clase (ic)?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'correct','q6','¡Correcto! ic = R/k = 40/8 = 5')">5</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q6','Incorrecto. No es R×k sino R/k')">320</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q6','Incorrecto. ic = 40/8 = 5, no 4')">4</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q6','Incorrecto. ic = R/k, no R−k')">32</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-card">
+    <div class="quiz-question">7. La Frecuencia Absoluta Acumulada (Fᵢ) del ÚLTIMO intervalo siempre es igual a:</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q7','1 es el valor de la frecuencia RELATIVA acumulada del último intervalo, no la absoluta.')">1</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q7','100% es el valor porcentual de Hᵢ, no de Fᵢ.')">100%</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q7','¡Correcto! La Fᵢ del último intervalo = N (total de datos), ya que acumula todos.')">N (total de datos)</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q7','La frecuencia del último intervalo individual (fₖ) puede ser cualquier valor.')">El valor de fᵢ del último intervalo</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-card">
+    <div class="quiz-question">8. ¿Qué diferencia al histograma del gráfico de barras simple?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q8','Ambos usan rectángulos. La diferencia no es la forma.')">El histograma usa círculos, el de barras usa rectángulos</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q8','¡Correcto! En el histograma las barras son ADYACENTES (continuas, sin espacios) porque representan intervalos contiguos. En barras hay espacios.')">En el histograma las barras son adyacentes (sin espacios); en barras hay espacio entre ellas</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q8','Ambos pueden representar frecuencias en el eje Y.')">El histograma no usa frecuencias</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q8','Ambos son gráficos estadísticos, la diferencia es técnica.')">No hay diferencia, son lo mismo</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="quiz-card">
+    <div class="quiz-question">9. La temperatura en grados Celsius (°C) corresponde a la escala de medición:</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q9','La escala nominal solo clasifica sin orden.')">Nominal</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q9','La escala ordinal tiene categorías jerarquizadas pero sin intervalos medibles.')">Ordinal</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q9','¡Correcto! 0°C NO significa ausencia de temperatura, el cero es arbitrario (punto de congelación del agua). Los intervalos son iguales.')">De Intervalo</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q9','La escala de razón requiere cero absoluto. En Kelvin sería razón, pero en Celsius el 0 es arbitrario.')">De Razón</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="quiz-card">
+    <div class="quiz-question">10. Si el Principio de Pareto indica que "el 20% de los productos generan el 80% de las ventas", ¿qué gráfico es ideal para visualizarlo?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="answer(this,'wrong','q10','El circular muestra proporciones pero no el orden ni el acumulado de causas.')">Gráfico circular</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q10','El histograma es para distribuciones de frecuencias de datos agrupados continuos.')">Histograma</button>
+      <button class="quiz-option" onclick="answer(this,'correct','q10','¡Correcto! El gráfico de Pareto ordena las barras de mayor a menor frecuencia y añade una línea de % acumulado, permitiendo identificar el 80% de causas vitales.')">Gráfico de Pareto</button>
+      <button class="quiz-option" onclick="answer(this,'wrong','q10','La pirámide poblacional muestra estructura demográfica por edad y género.')">Pirámide de población</button>
+    </div>
+    <div class="quiz-feedback" id="feedback-q10"></div>
+  </div>
+
+  <div id="final-score" style="display:none; background:var(--card);border:1px solid var(--border);border-radius:14px;padding:30px;text-align:center;margin-top:20px;">
+    <div style="font-size:2.5rem;margin-bottom:10px;" id="final-emoji">🎉</div>
+    <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;" id="final-text"></div>
+    <div style="color:var(--muted);margin-top:8px;" id="final-sub"></div>
+    <button class="btn" style="margin-top:20px;" onclick="resetQuiz()">Reiniciar quiz</button>
+  </div>
+</section>
+
+</main>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ── CONCEPT PILLS ──
+let lastConcept = null;
+function showConcept(id) {
+  const boxes = document.querySelectorAll('.concept-box');
+  boxes.forEach(b => b.classList.remove('show'));
+  const pills = document.querySelectorAll('.pill');
+  pills.forEach(p => p.classList.remove('active'));
+
+  if (lastConcept === id) { lastConcept = null; return; }
+  
+  const box = document.getElementById('concept-' + id);
+  if (box) box.classList.add('show');
+  
+  // highlight pill
+  const allPills = document.querySelectorAll('#conceptPills .pill');
+  allPills.forEach(p => { if(p.getAttribute('onclick').includes(id)) p.classList.add('active'); });
+  
+  lastConcept = id;
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  
+  // close siblings
+  const parent = header.closest('.card') || header.closest('section');
+  if (parent) {
+    parent.querySelectorAll('.accordion-header.open').forEach(h => {
+      h.classList.remove('open');
+      h.nextElementSibling.classList.remove('open');
+    });
+  }
+  
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// ── NAV ACTIVE ──
+function setActive(el) {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── QUIZ ──
+let score = 0;
+let answered = 0;
+const total = 10;
+
+function answer(btn, type, qid, explanation) {
+  const card = btn.closest('.quiz-card');
+  const options = card.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('feedback-' + qid);
+  
+  // Check if already answered
+  if (card.dataset.answered) return;
+  card.dataset.answered = '1';
+  
+  options.forEach(o => o.disabled = true);
+  
+  if (type === 'correct') {
+    btn.classList.add('correct');
+    feedback.classList.add('show','ok');
+    feedback.textContent = '✓ ' + explanation;
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    feedback.classList.add('show','fail');
+    feedback.textContent = '✗ ' + explanation;
+    // show correct
+    options.forEach(o => {
+      if (o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct');
+    });
+  }
+  
+  answered++;
+  document.getElementById('score-display').textContent = score + ' / ' + total;
+  
+  if (answered === total) {
+    setTimeout(showFinal, 500);
+  }
+}
+
+function showFinal() {
+  const pct = (score/total)*100;
+  const el = document.getElementById('final-score');
+  el.style.display = 'block';
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  
+  let emoji, text, sub;
+  if (pct >= 90) { emoji='🏆'; text='Excelente - '+score+'/'+total; sub='Estás listo para el examen. ¡Dominio total!'; }
+  else if (pct >= 70) { emoji='💪'; text='Muy Bien - '+score+'/'+total; sub='Buen dominio. Repasa los temas que fallaste.'; }
+  else if (pct >= 50) { emoji='📚'; text='En Progreso - '+score+'/'+total; sub='Revisa la teoría de nuevo y vuelve a intentarlo.'; }
+  else { emoji='🔄'; text='Sigue Practicando - '+score+'/'+total; sub='Lee el resumen completo y vuelve a intentarlo.'; }
+  
+  document.getElementById('final-emoji').textContent = emoji;
+  document.getElementById('final-text').textContent = text;
+  document.getElementById('final-sub').textContent = sub;
+}
+
+function resetQuiz() {
+  score = 0; answered = 0;
+  document.getElementById('score-display').textContent = '0 / '+total;
+  document.getElementById('final-score').style.display = 'none';
+  
+  document.querySelectorAll('.quiz-card').forEach(c => {
+    delete c.dataset.answered;
+    c.querySelectorAll('.quiz-option').forEach(o => {
+      o.disabled = false;
+      o.classList.remove('correct','wrong');
+    });
+    c.querySelectorAll('.quiz-feedback').forEach(f => {
+      f.classList.remove('show','ok','fail');
+      f.textContent = '';
+    });
+  });
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+// ── CALCULADORA: NO AGRUPADOS ──
+function calcNoAgrup() {
+  const raw = document.getElementById('input-noagrup').value;
+  const nums = raw.split(/[\s,]+/).map(Number).filter(n => !isNaN(n) && raw.trim() !== '');
+  if (!nums.length) { alert('Ingresa datos válidos'); return; }
+  
+  const sorted = [...new Set(nums)].sort((a,b) => a-b);
+  const N = nums.length;
+  
+  let rows = '';
+  let cumF = 0, cumH = 0;
+  sorted.forEach(v => {
+    const f = nums.filter(x => x === v).length;
+    cumF += f;
+    const h = (f/N);
+    cumH += h;
+    rows += `<tr>
+      <td><strong>${v}</strong></td>
+      <td>${f}</td>
+      <td>${cumF}</td>
+      <td>${h.toFixed(4)}</td>
+      <td>${Math.min(cumH,1).toFixed(4)}</td>
+    </tr>`;
+  });
+  
+  const html = `
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:12px">N = ${N} &nbsp;|&nbsp; Valores únicos = ${sorted.length}</p>
+    <div class="freq-table-out">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>xᵢ</th><th>fᵢ</th><th>Fᵢ</th><th>hᵢ</th><th>Hᵢ</th></tr></thead>
+          <tbody>${rows}<tr style="background:rgba(109,250,189,0.05)"><td><strong>Total</strong></td><td><strong>${N}</strong></td><td>—</td><td><strong>1.0000</strong></td><td>—</td></tr></tbody>
+        </table>
+      </div>
+    </div>`;
+  
+  document.getElementById('result-noagrup-content').innerHTML = html;
+  document.getElementById('result-noagrup').classList.add('show');
+}
+
+// ── CALCULADORA: AGRUPADOS ──
+function calcAgrup() {
+  const raw = document.getElementById('input-agrup').value;
+  const nums = raw.split(/[\s,]+/).map(Number).filter(n => !isNaN(n) && raw.trim() !== '');
+  if (nums.length < 2) { alert('Ingresa al menos 2 datos'); return; }
+  
+  const N = nums.length;
+  const xmin = Math.min(...nums);
+  const xmax = Math.max(...nums);
+  const R = xmax - xmin;
+  
+  let kInput = parseInt(document.getElementById('input-k').value) || 0;
+  let k = kInput > 0 ? kInput : Math.round(1 + 3.322 * Math.log10(N));
+  if (k < 2) k = 2;
+  
+  let ic = R / k;
+  // round ic up to a nice number
+  ic = Math.ceil(ic * 100) / 100;
+  if (ic < 1) ic = Math.ceil(ic * 10)/10;
+  else ic = Math.ceil(ic);
+  
+  // Recalc actual classes needed
+  const actualK = Math.ceil(R / ic);
+  const finalK = actualK;
+  
+  // Build classes
+  let classes = [];
+  let li = xmin;
+  for (let i = 0; i < finalK; i++) {
+    const ls = li + ic;
+    const xi = (li + ls) / 2;
+    // count: li <= x < ls, except last: li <= x <= ls
+    const fi = nums.filter(x => i < finalK-1 ? (x >= li && x < ls) : (x >= li && x <= ls)).length;
+    classes.push({ li, ls: i < finalK-1 ? ls - 0.001 : ls, xi: parseFloat(xi.toFixed(2)), fi });
+    li = ls;
+  }
+  
+  let cumF = 0, cumH = 0;
+  let rows = '';
+  classes.forEach((c, i) => {
+    cumF += c.fi;
+    const h = c.fi / N;
+    cumH += h;
+    rows += `<tr>
+      <td><strong>${i+1}</strong></td>
+      <td>${c.li.toFixed(2)}</td>
+      <td>${c.ls.toFixed(2)}</td>
+      <td>${c.xi}</td>
+      <td>${c.fi}</td>
+      <td>${cumF}</td>
+      <td>${h.toFixed(4)}</td>
+      <td>${Math.min(cumH,1).toFixed(4)}</td>
+    </tr>`;
+  });
+  
+  const autoNote = kInput === 0 ? `(Sturges automático: k = 1 + 3.322 × log(${N}) ≈ ${(1+3.322*Math.log10(N)).toFixed(2)})` : '(definido por usuario)';
+  
+  const html = `
+    <div style="font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--muted);margin-bottom:12px;line-height:1.9">
+      N=${N} &nbsp;|&nbsp; X_min=${xmin} &nbsp;|&nbsp; X_max=${xmax} &nbsp;|&nbsp; R=${R}<br>
+      k=${finalK} ${autoNote}<br>
+      ic=${ic}
+    </div>
+    <div class="freq-table-out">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Clase</th><th>Lᵢ</th><th>Ls</th><th>Xᵢ</th><th>fᵢ</th><th>Fᵢ</th><th>hᵢ</th><th>Hᵢ</th></tr></thead>
+          <tbody>${rows}<tr style="background:rgba(109,250,189,0.05)"><td colspan="4"><strong>Total</strong></td><td><strong>${N}</strong></td><td>—</td><td><strong>1.0000</strong></td><td>—</td></tr></tbody>
+        </table>
+      </div>
+    </div>`;
+  
+  document.getElementById('result-agrup-content').innerHTML = html;
+  document.getElementById('result-agrup').classList.add('show');
+}
+
+// ── CALCULADORA: CIRCULAR ──
+function calcCircular() {
+  const cats = document.getElementById('input-cats').value.split(',').map(s => s.trim()).filter(Boolean);
+  const freqsRaw = document.getElementById('input-freqs').value.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+  
+  if (!cats.length || !freqsRaw.length || cats.length !== freqsRaw.length) {
+    alert('Asegúrate de ingresar el mismo número de categorías y frecuencias');
+    return;
+  }
+  
+  const total = freqsRaw.reduce((a,b) => a+b, 0);
+  let rows = '';
+  let cumAngle = 0;
+  freqsRaw.forEach((f, i) => {
+    const h = f/total;
+    const angle = h * 360;
+    cumAngle += angle;
+    rows += `<tr>
+      <td><strong>${cats[i]}</strong></td>
+      <td>${f}</td>
+      <td>${h.toFixed(4)}</td>
+      <td>${(h*100).toFixed(2)}%</td>
+      <td>${angle.toFixed(2)}°</td>
+    </tr>`;
+  });
+  
+  const html = `
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:12px">Total = ${total} &nbsp;|&nbsp; Ángulo total = ${cumAngle.toFixed(1)}° (debe ser ≈ 360°)</p>
+    <div class="freq-table-out">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Categoría</th><th>fᵢ</th><th>hᵢ</th><th>%</th><th>Ángulo</th></tr></thead>
+          <tbody>${rows}<tr style="background:rgba(109,250,189,0.05)"><td><strong>Total</strong></td><td><strong>${total}</strong></td><td><strong>1.0000</strong></td><td><strong>100%</strong></td><td><strong>360°</strong></td></tr></tbody>
+        </table>
+      </div>
+    </div>`;
+  
+  document.getElementById('result-circular-content').innerHTML = html;
+  document.getElementById('result-circular').classList.add('show');
+}
+
+// ── CALCULADORA: MUESTRA ALEATORIA ──
+function calcMuestra() {
+  const N = parseInt(document.getElementById('pop-n').value);
+  const n = parseInt(document.getElementById('samp-n').value);
+  
+  if (isNaN(N) || isNaN(n) || n > N || n < 1 || N < 1) {
+    alert('Valores inválidos. Asegúrate que n ≤ N y ambos sean positivos.');
+    return;
+  }
+  
+  const pool = Array.from({length: N}, (_, i) => i+1);
+  const sample = [];
+  const used = new Set();
+  
+  while (sample.length < n) {
+    const idx = Math.floor(Math.random() * N);
+    if (!used.has(idx)) {
+      used.add(idx);
+      sample.push(pool[idx]);
+    }
+  }
+  
+  sample.sort((a,b) => a-b);
+  
+  const html = `
+    <p style="color:var(--muted);font-size:0.82rem;margin-bottom:12px">Muestra aleatoria simple de n=${n} elementos de una población N=${N}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      ${sample.map(s => `<span style="background:rgba(124,109,250,0.15);border:1px solid rgba(124,109,250,0.3);border-radius:6px;padding:4px 12px;font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent)">${s}</span>`).join('')}
+    </div>
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:12px">Cada ejecución genera una muestra diferente (aleatoriedad garantizada).</p>`;
+  
+  document.getElementById('result-muestra-content').innerHTML = html;
+  document.getElementById('result-muestra').classList.add('show');
+}
+
+// ── SCROLL SPY ──
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+  });
+});
+</script>
+</body>
+</html>
